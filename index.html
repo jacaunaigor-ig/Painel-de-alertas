@@ -4502,6 +4502,10 @@ body.cemoa-admin.v112-fast-mode .leaflet-overlay-pane svg path{
 }
 </style>
 
+<style id="v123-erro-de-salvamento">
+/* Alerta que não foi para a nuvem precisa aparecer inteiro, também no celular. */
+.supabase-sync-status.error{display:flex!important;max-width:360px!important;white-space:normal!important;opacity:1!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -6502,7 +6506,7 @@ const CEMOA_SUPABASE_STATE_ID='main';
         console.error('Supabase save:',error);
 
         /* Mostra erro real no status, sem esconder a causa. */
-        setSync('Não sincronizado','error'); setTimeout(()=>setSync('Somente leitura',''),3500);
+        setSync('NÃO SALVO NA NUVEM: '+reason,'error');
 
         /* Mantém estado local intacto; nada é perdido no navegador. */
         return false;
@@ -6516,7 +6520,7 @@ const CEMOA_SUPABASE_STATE_ID='main';
     }catch(error){
       const reason=saveErrorText(error);
       console.error('Supabase save exception:',error);
-      setSync('Não sincronizado','error'); setTimeout(()=>setSync('Somente leitura',''),3500);
+      setSync('NÃO SALVO NA NUVEM: '+reason,'error');
       return false;
 
     }finally{
